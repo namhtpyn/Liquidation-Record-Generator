@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Liquidation Record</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Merriweather:wght@700&family=Montserrat:wght@700&family=Philosopher&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/html-to-docx-js/dist/html-to-docx.js" async></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/FileSaver.js/2.0.5/FileSaver.min.js" async></script>
+    <script>
+      // On page load or when changing themes, best to add inline in `head` to avoid FOUC
+      if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark')
+      } else {
+        document.documentElement.classList.remove('dark')
+      }
+
+      tailwind.config = {
+        darkMode: 'class', // Enable class-based dark mode
+        theme: {
+          extend: {
+            fontFamily: {
+              'philosopher': ['Philosopher', 'serif'],
+              'montserrat': ['Montserrat', 'sans-serif'],
+              'merriweather': ['Merriweather', 'serif'],
+            },
+            fontSize: {
+              '12pt': '12pt',
+              '16pt': '16pt',
+            },
+          }
+        }
+      }
+    </script>
+    <style>
+      @media print {
+        /* Force light theme for printing */
+        html.dark body,
+        html.dark #document-content {
+          background-color: white !important;
+          color: black !important;
+        }
+        html.dark #document-content * {
+            color: black !important;
+            border-color: black !important;
+        }
+        html.dark #document-content .bg-gray-100 { background-color: #f3f4f6 !important; }
+        html.dark #document-content .bg-gray-50 { background-color: #f9fafb !important; }
+        html.dark #document-content .bg-yellow-100 { background-color: #fef9c3 !important; }
+
+        body {
+          background-color: white !important;
+        }
+        .no-print {
+          display: none !important;
+        }
+        main {
+          padding: 0 !important;
+        }
+        main > div {
+          box-shadow: none !important;
+          margin: 0 !important;
+          border: none !important;
+        }
+      }
+    </style>
+    <script type="importmap">
+      {
+        "imports": {
+          "react/": "https://aistudiocdn.com/react@^19.2.0/",
+          "react": "https://aistudiocdn.com/react@^19.2.0",
+          "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/"
+        }
+      }
+    </script>
+  </head>
+  <body class="bg-gray-100 dark:bg-gray-900 text-gray-900 dark:text-gray-100 transition-colors duration-300">
+    <div id="root"></div>
+    <script type="module" src="/index.tsx"></script>
+  </body>
+</html>

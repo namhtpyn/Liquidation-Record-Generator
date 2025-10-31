@@ -1,0 +1,5 @@
+{
+  "name": "Liquidation Record Generator",
+  "description": "A web application to generate and display a Liquidation Record form based on a provided template, with a dynamically generated record number based on the current date.",
+  "requestFramePermissions": []
+}
